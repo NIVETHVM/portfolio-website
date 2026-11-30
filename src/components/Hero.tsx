@@ -127,8 +127,9 @@ export default function Hero() {
     // Hold the start until the fonts are ready (at most 0.6s), so the letters measure correctly.
     tl.pause();
     let started = false;
+    let cancelled = false;
     const go = () => {
-      if (!started) {
+      if (!started && !cancelled) {
         started = true;
         tl.play();
       }
@@ -137,8 +138,16 @@ export default function Hero() {
     document.fonts?.ready.then(go);
 
     return () => {
+      cancelled = true;
       window.clearTimeout(wait);
-      tl.kill();
+      // Development mode mounts the page twice. If the intro was undone before it
+      // started, undo its first frame and leave the flag set so the next mount plays it.
+      if (!started) {
+        tl.revert();
+        w.__intro = true;
+      } else {
+        tl.kill();
+      }
       tlRef.current = null;
       html.classList.remove("intro");
       lenis()?.start();
