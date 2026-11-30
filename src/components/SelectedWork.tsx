@@ -14,9 +14,12 @@ const SIZE = 600;
 const C = SIZE / 2;
 const TILE_R = 232;
 const DOT_R = 268;
+// Positions are rounded so the server-rendered HTML and the browser agree exactly.
+const r2 = (n: number) => Math.round(n * 100) / 100;
+
 const DOTS = Array.from({ length: 100 }, (_, i) => {
   const a = (i / 100) * Math.PI * 2;
-  return { left: C + DOT_R * Math.cos(a) - 1.25, top: C + DOT_R * Math.sin(a) - 1.25 };
+  return { left: r2(C + DOT_R * Math.cos(a) - 1.25), top: r2(C + DOT_R * Math.sin(a) - 1.25) };
 });
 
 const angleOf = (i: number) => ((-90 + i * (360 / PROJECTS.length)) * Math.PI) / 180;
@@ -26,7 +29,7 @@ const GROUPS = (["games", "software", "ai"] as const).map((area) => {
   const idx = PROJECTS.map((p, i) => (p.area === area ? i : -1)).filter((i) => i >= 0);
   const mid = (angleOf(idx[0]) + angleOf(idx[idx.length - 1])) / 2;
   const label = area === "games" ? "Game Dev" : area === "software" ? "Software" : "AI";
-  return { label, left: C + 300 * Math.cos(mid), top: C + 300 * Math.sin(mid) };
+  return { label, left: r2(C + 300 * Math.cos(mid)), top: r2(C + 300 * Math.sin(mid)) };
 });
 
 export default function SelectedWork() {
@@ -140,8 +143,8 @@ export default function SelectedWork() {
             {PROJECTS.map((x, i) => {
               const a = angleOf(i);
               return tile(x.key, x.short, x.name, {
-                left: C + TILE_R * Math.cos(a) - 50,
-                top: C + TILE_R * Math.sin(a) - 50,
+                left: r2(C + TILE_R * Math.cos(a) - 50),
+                top: r2(C + TILE_R * Math.sin(a) - 50),
               });
             })}
             <span className="mono wheel-hub" aria-hidden="true">
