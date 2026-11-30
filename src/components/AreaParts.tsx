@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import Nav from "./Nav";
 import ProjectVisual from "./ProjectVisual";
+import ProjectMedia from "./ProjectMedia";
 import type { Project } from "@/data/projects";
 
 export function AreaTop({ children }: { children: ReactNode }) {
@@ -20,8 +21,8 @@ export function ProjectBlock({ p, rev, slot }: { p: Project; rev?: boolean; slot
     <section id={p.key} className="proj" aria-labelledby={`p-${p.key}`}>
       <div className={rev ? "wrap pj rev" : "wrap pj"}>
         <div className="pj-vis force-dark rv">
-          <ProjectVisual k={p.key} />
-          {slot && (
+          {p.video ? <ProjectMedia p={p} /> : <ProjectVisual k={p.key} />}
+          {slot && !p.video && (
             <span className="mono" style={{ position: "absolute", left: 20, bottom: 16, color: "#5a5853", fontSize: 11 }}>
               {slot}
             </span>

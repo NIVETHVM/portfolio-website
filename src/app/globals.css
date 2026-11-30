@@ -640,23 +640,37 @@ html.intro .n-dot {
 }
 /* the clip fills the whole box */
 .sw-fill,
-.sw-media {
+.pm {
   position: absolute;
   inset: 0;
 }
-.sw-media video,
-.sw-media img {
+.pm video,
+.pm img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
+/* wide recordings show the whole frame, centred */
+.pm.contain video,
+.pm.contain img {
+  object-fit: contain;
+}
+/* in the Selected work box, leave room for the name above and the buttons below */
+.sw-card .pm.contain video,
+.sw-card .pm.contain img {
+  position: absolute;
+  top: 70px;
+  left: 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 152px);
+}
 /* phone recordings sit upright in the middle, like a phone */
-.sw-media.phone {
+.pm.phone {
   background: radial-gradient(60% 70% at 50% 50%, #1c1c1b 0%, #0a0a0a 100%);
 }
-.sw-media.phone video,
-.sw-media.phone img {
+.pm.phone video,
+.pm.phone img {
   position: absolute;
   top: 56px;
   left: 50%;
@@ -668,7 +682,7 @@ html.intro .n-dot {
   border-radius: 18px;
   border: 1px solid #2c2c2a;
 }
-.sw-media.drawn {
+.pm.drawn {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1762,7 +1776,7 @@ html[data-theme="light"] .pj-vis {
     height: auto;
     aspect-ratio: 4 / 4.6;
   }
-  .sw-media.drawn {
+  .pm.drawn {
     font-size: 10px;
     padding: 84px 22px 78px;
   }

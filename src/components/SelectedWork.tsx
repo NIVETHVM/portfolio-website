@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { PROJECTS, AREA_LABEL, AREA_HREF, type Project, type VisualKey } from "@/data/projects";
-import ProjectVisual from "./ProjectVisual";
+import { PROJECTS, AREA_LABEL, AREA_HREF, type VisualKey } from "@/data/projects";
+import ProjectMedia from "./ProjectMedia";
 import ProjectIcon from "./ProjectIcon";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -22,74 +22,6 @@ const DOTS = Array.from({ length: 100 }, (_, i) => {
   const a = (i / 100) * Math.PI * 2;
   return { left: r2(C + DOT_R * Math.cos(a) - 1.25), top: r2(C + DOT_R * Math.sin(a) - 1.25) };
 });
-
-// The project's clip, or its still / drawn visual when there is no clip yet.
-// Clips only play on larger screens with motion allowed; phones get the still frame.
-function CardMedia({ p }: { p: Project }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [canPlay, setCanPlay] = useState(false);
-  useEffect(() => {
-    const ok =
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      window.matchMedia("(min-width: 901px)").matches;
-    setCanPlay(ok);
-  }, []);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    // Play only while the box is on screen. The check repeats, because a clip started
-    // while the box was still hidden (before it slides in) gets paused by the browser.
-    let onScreen = false;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        onScreen = e.isIntersecting;
-        if (!onScreen) v.pause();
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(v);
-    const tick = window.setInterval(() => {
-      if (onScreen && v.paused && !document.hidden) v.play().catch(() => {});
-    }, 400);
-    return () => {
-      io.disconnect();
-      window.clearInterval(tick);
-    };
-  }, [canPlay, p.key]);
-
-  const v = p.video;
-  const cls = v?.portrait ? "sw-media phone" : "sw-media";
-  if (v && canPlay) {
-    return (
-      <div className={cls}>
-        <video
-          ref={ref}
-          src={v.src}
-          poster={v.poster}
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="auto"
-          aria-label={`${p.name} demo`}
-        />
-      </div>
-    );
-  }
-  if (v?.poster) {
-    return (
-      <div className={cls}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={v.poster} alt={`${p.name} screenshot`} />
-      </div>
-    );
-  }
-  return (
-    <div className="sw-media drawn">
-      <ProjectVisual k={p.key} />
-    </div>
-  );
-}
 
 const angleOf = (i: number) => ((-90 + i * (360 / PROJECTS.length)) * Math.PI) / 180;
 
@@ -178,7 +110,7 @@ export default function SelectedWork() {
           </div>
           <div className="sw-card">
             <div key={`m-${p.key}`} className="sw-fill swap-in">
-              <CardMedia p={p} />
+              <ProjectMedia p={p} />
             </div>
             <div key={`n-${p.key}`} className="sw-head swap-in" aria-live="polite">
               <span className="mono sw-area">{AREA_LABEL[p.area]}</span>

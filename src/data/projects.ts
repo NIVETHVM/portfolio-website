@@ -21,10 +21,11 @@ export type Project = {
   stat: string;
   stack: string[];
   link?: { label: string; href: string };
-  // Clip shown in the Selected work box. Put the file in public/work/ and set
-  // src to "/work/<file>.mp4". poster is a still frame shown while it loads (and on
-  // phones). portrait: true for phone recordings.
-  video?: { src: string; poster?: string; portrait?: boolean };
+  // Clip shown in the Selected work box and on the area page. Put the file in
+  // public/work/ and set src to "/work/<file>.mp4". poster is a still frame shown while
+  // it loads (and on phones). portrait: true for phone recordings. fit: "contain" shows
+  // the whole frame instead of filling the box, with bg as the colour around it.
+  video?: { src: string; poster?: string; portrait?: boolean; fit?: "contain"; bg?: string };
   tag: string;
   facts: [string, string][];
 };
@@ -98,6 +99,7 @@ export const PROJECTS: Project[] = [
     key: "gst",
     area: "software",
     name: "GST reconciliation",
+    video: { src: "/work/gst.mp4", poster: "/work/gst.jpg", fit: "contain", bg: "#121211" },
     short: "GST app",
     desc: "A desktop app that matches invoices against GSTR-2B for a CA firm, handles small mismatches and ships as one .exe.",
     stat: "Freelance · January 2025",
@@ -114,6 +116,7 @@ export const PROJECTS: Project[] = [
     key: "inv",
     area: "ai",
     name: "Invoice AI pipeline",
+    video: { src: "/work/invoice.mp4", poster: "/work/invoice.jpg", fit: "contain", bg: "#171717" },
     short: "Invoices",
     desc: "Reads messy invoices with OCR, pulls the fields out with an LLM against a schema, checks them and posts clean rows to Google Sheets.",
     stat: "About 80% less manual entry",
