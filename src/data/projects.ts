@@ -135,6 +135,7 @@ export const PROJECTS: Project[] = [
     key: "drip",
     area: "ai",
     name: "DripCheck",
+    video: { src: "/work/drip.mp4", poster: "/work/drip.jpg", fit: "contain", bg: "#000" },
     short: "DripCheck",
     desc: "A smart mirror: say the word and it rates your outfit out of 10, with a style tip on the glass.",
     stat: "ESP32-CAM to a vision model, live",
