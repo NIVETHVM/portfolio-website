@@ -116,7 +116,7 @@ export default function Hero() {
       .to(grow, { width: (_: number, el: HTMLElement) => natural(el), duration: T.expand, ease: "power3.inOut" }, T.hold)
       .fromTo(
         name,
-        { color: "#ECEAE4", textShadow: "0 0 0px rgba(255, 42, 31, 0)" },
+        { color: getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#ECEAE4", textShadow: "0 0 0px rgba(255, 42, 31, 0)" },
         { color: "#FF2A1F", textShadow: "0 0 60px rgba(255, 42, 31, 0.35)", duration: T.expand, ease: "power1.inOut" },
         T.hold + 0.1
       )
@@ -175,7 +175,7 @@ export default function Hero() {
   const mode: PortraitMode = hover ? "bin" : "xo";
 
   return (
-    <div ref={topRef} className="top force-dark">
+    <div ref={topRef} className="top">
       <div className="wrap">
         <div className="intro-fade">
           <Nav />

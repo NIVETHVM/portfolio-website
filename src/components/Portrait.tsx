@@ -23,12 +23,16 @@ type Props = {
   control?: RefObject<PortraitControl | null>;
 };
 
-// Five brightness levels, dark to light.
+// Five brightness levels of the photo, dark to light. On the dark theme the light parts
+// glow; on the light theme the dark parts are inked, so the face reads the same way.
 const LEVEL_COLORS = ["#57554f", "#8c8a84", "#b8b6af", "#e2e0d9", "#ffffff"];
+const LEVEL_COLORS_LIGHT = ["#0e0e0e", "#2a2926", "#4d4b47", "#77756f", "#a19f98"];
+const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
 const GLYPHS = ["·", "x", "o", "X", "O", ".", "0", "1"];
 const BASE_CW = 4.8; // cell width at scale 1 (8px mono, 0.6em advance)
 const BASE_CH = 8; // cell height at scale 1
 const SILHOUETTE = "#0d0d0c";
+const SILHOUETTE_LIGHT = "#e6e4de";
 
 type Particles = {
   n: number;
@@ -146,8 +150,9 @@ export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = fal
 
     const buildAtlas = () => {
       const fontPx = 8 * scale;
+      const light = isLight();
       atlas = GLYPHS.map((g) =>
-        LEVEL_COLORS.map((color) => {
+        (light ? LEVEL_COLORS_LIGHT : LEVEL_COLORS).map((color) => {
           const c = document.createElement("canvas");
           c.width = Math.ceil(cw * dpr);
           c.height = Math.ceil(ch * dpr);
@@ -169,7 +174,7 @@ export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = fal
       const sx = s.getContext("2d");
       if (sx) {
         sx.scale(dpr, dpr);
-        sx.fillStyle = SILHOUETTE;
+        sx.fillStyle = light ? SILHOUETTE_LIGHT : SILHOUETTE;
         for (let i = 0; i < P.n; i++) {
           if (P.on[i]) sx.fillRect(ox + P.col[i] * cw - 1, oy + P.row[i] * ch - 1, cw + 2, ch + 2);
         }
@@ -380,6 +385,13 @@ export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = fal
     const onWinResize = () => resize();
     window.addEventListener("resize", onWinResize);
 
+    // Redraw in the other colours as soon as the theme flips.
+    const themeWatch = new MutationObserver(() => {
+      buildAtlas();
+      draw(performance.now());
+    });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
     let fontTimer = 0;
     const fontsReady = document.fonts?.load
       ? document.fonts.load(`500 10px "JetBrains Mono"`).catch(() => undefined)
@@ -398,6 +410,7 @@ export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = fal
       if (raf) cancelAnimationFrame(raf);
       window.clearTimeout(fontTimer);
       io.disconnect();
+      themeWatch.disconnect();
       window.removeEventListener("resize", onWinResize);
       panel.removeEventListener("pointermove", onMove);
       panel.removeEventListener("pointerleave", onLeave);

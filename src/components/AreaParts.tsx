@@ -7,7 +7,7 @@ import type { Project } from "@/data/projects";
 
 export function AreaTop({ children }: { children: ReactNode }) {
   return (
-    <div className="top force-dark">
+    <div className="top">
       <div className="wrap">
         <Nav />
         <section className="ahero">{children}</section>

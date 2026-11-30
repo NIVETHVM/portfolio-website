@@ -25,6 +25,7 @@ Needs Node.js 20 or newer.
 - **Share image:** `public/og.png` (1200 × 630)
 - **Tool logos:** `public/icons/*.svg`, listed in `src/components/Tools.tsx`
 - **LeetCode numbers:** `src/components/LeetCode.tsx`
+- **Theme switch (ink spread):** `src/lib/ink.ts`. `INK_MS` sets how long it takes
 - **Colours and fonts:** the variables at the top of `src/app/globals.css`
 - **Portrait:** `src/data/portrait.ts` is generated from a photo (one string per row, digits 0–4 are brightness)
 

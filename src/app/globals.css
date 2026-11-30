@@ -343,6 +343,14 @@ html.lenis body {
   z-index: 2;
   overflow: hidden;
 }
+/* light theme: the hero panel goes cream, with a soft edge and shadow */
+html[data-theme="light"] .top {
+  border-color: var(--line);
+  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, 0.22);
+}
+html[data-theme="light"] .hero-name {
+  text-shadow: 0 0 40px rgba(255, 42, 31, 0.16) !important;
+}
 .hero {
   position: relative;
   height: max(640px, calc(100svh - 76px - 68px));
@@ -2040,4 +2048,34 @@ html[data-theme="light"] .pj-vis {
     opacity: 1;
     transform: none;
   }
+}
+
+/* ---------- Ink theme switch (see src/lib/ink.ts) ---------- */
+html.ink-vt::view-transition-old(root),
+html.ink-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.ink-vt::view-transition-new(root) {
+  /* holds the transition open while the ink spreads */
+  animation: ink-hold var(--ink-ms, 1600ms) linear both;
+  -webkit-mask-image: var(--ink-mask);
+  mask-image: var(--ink-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+@keyframes ink-hold {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+html.no-fade *,
+html.no-fade *::before,
+html.no-fade *::after {
+  transition: none !important;
 }

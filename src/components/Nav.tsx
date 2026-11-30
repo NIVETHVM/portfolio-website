@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
+import { inkSwitch, prepareInk } from "@/lib/ink";
 import { SITE } from "@/data/projects";
 
 const LINKS = [
@@ -17,16 +19,23 @@ function ThemeToggle() {
   useEffect(() => {
     const t = document.documentElement.getAttribute("data-theme");
     setTheme(t === "light" ? "light" : "dark");
+    prepareInk();
   }, []);
-  const toggle = () => {
+  const toggle = (e: MouseEvent<HTMLButtonElement>) => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("theme", next);
-    } catch {
-      /* storage can be unavailable */
-    }
+    // The ink bursts from the button (or from the click, if it came from a pointer).
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX || r.left + r.width / 2;
+    const y = e.clientY || r.top + r.height / 2;
+    inkSwitch(x, y, () => {
+      flushSync(() => setTheme(next));
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        /* storage can be unavailable */
+      }
+    });
   };
   const light = theme === "light";
   return (
