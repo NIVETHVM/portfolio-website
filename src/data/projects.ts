@@ -68,6 +68,7 @@ export const PROJECTS: Project[] = [
     key: "plat",
     area: "games",
     name: "2D Platformer",
+    video: { src: "/work/plat.mp4", poster: "/work/plat.jpg", fit: "contain", bg: "#121211" },
     short: "Platformer",
     desc: "Player physics, collisions and game state written by hand, with level pieces that snap together.",
     stat: "Personal project · April 2025",
