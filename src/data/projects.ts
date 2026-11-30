@@ -122,13 +122,13 @@ export const PROJECTS: Project[] = [
     short: "Invoices",
     desc: "Reads messy invoices with OCR, pulls the fields out with an LLM against a schema, checks them and posts clean rows to Google Sheets.",
     stat: "About 80% less manual entry",
-    stack: ["n8n", "OCR", "LLM APIs", "Python", "Google Sheets"],
+    stack: ["n8n", "OCR", "LLM APIs", "Python", "Docker", "AWS EC2"],
     tag: "Freelance · Finance client",
     facts: [
       ["Result", "About 80% less manual entry"],
       ["Batch", "100+ invoices"],
       ["When", "January 2026"],
-      ["Built in", "n8n"],
+      ["Runs on", "n8n in Docker on AWS EC2"],
     ],
   },
   {
@@ -161,7 +161,8 @@ export const PROJECTS: Project[] = [
     tag: "Hackathon, then expanded",
     facts: [
       ["When", "November 2025"],
-      ["Alerts", "n8n, by priority"],
+      ["Listens for", "Speech and announcements"],
+      ["Alerts", "NLP priority, n8n calls"],
     ],
   },
   {
@@ -169,13 +170,15 @@ export const PROJECTS: Project[] = [
     area: "ai",
     name: "Fusion RAG",
     short: "Fusion RAG",
-    desc: "Answers questions using graph and vector retrieval together, then finds the parts it made up and re-iterates to cut them down.",
-    stat: "Built-in hallucination check and retry loop",
-    stack: ["Python", "Knowledge graph", "Vector search", "LLM"],
-    tag: "Personal project",
+    desc: "Hybrid RAG for financial documents: fuses ChromaDB vector search with a Neo4j knowledge graph built using spaCy, then scores each answer for hallucination and re-prompts until it clears a threshold.",
+    stat: "Scores its own answers and retries until they pass",
+    stack: ["Python", "ChromaDB", "Neo4j", "spaCy", "OpenAI API", "Ollama"],
+    tag: "Research project",
     facts: [
-      ["Retrieval", "Knowledge graph + vector"],
-      ["Safety net", "Hallucination check, retry loop"],
+      ["When", "July 2026 to now"],
+      ["Retrieval", "ChromaDB + Neo4j graph"],
+      ["Safety net", "Hallucination score, re-prompt"],
+      ["Models", "OpenAI, or Mistral via Ollama"],
     ],
   },
 ];
