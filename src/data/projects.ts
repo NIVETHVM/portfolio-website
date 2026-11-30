@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     key: "ttt",
     area: "games",
     name: "Reverse Tic-Tac-Toe",
-    video: { src: "/work/ttt.mp4", poster: "/work/ttt.jpg" },
+    video: { src: "/work/ttt.mp4", poster: "/work/ttt.jpg", portrait: true },
     short: "Tic-Tac-Toe",
     desc: "Tic-tac-toe where three in a row loses. The AI opponent is Minimax turned inside out: it steers you into three instead of trying to win.",
     stat: "500+ Play Store downloads",

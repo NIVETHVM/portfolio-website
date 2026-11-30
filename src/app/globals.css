@@ -665,19 +665,19 @@ html.intro .n-dot {
   width: calc(100% - 48px);
   height: calc(100% - 152px);
 }
-/* phone recordings sit upright in the middle, like a phone */
+/* phone recordings sit upright, clear of the name chip and the buttons in the middle, like a phone */
 .pm.phone {
-  background: radial-gradient(60% 70% at 50% 50%, #1c1c1b 0%, #0a0a0a 100%);
+  background: #000;
 }
 .pm.phone video,
 .pm.phone img {
   position: absolute;
-  top: 56px;
+  top: 84px;
   left: 50%;
   transform: translateX(-50%);
   width: auto;
   max-width: 100%;
-  height: calc(100% - 112px);
+  height: calc(100% - 168px);
   object-fit: contain;
   border-radius: 18px;
   border: 1px solid #2c2c2a;
