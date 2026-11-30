@@ -618,7 +618,7 @@ html.intro .n-dot {
   overflow: hidden;
   border: 1px solid #3a3936;
   border-radius: 20px;
-  background: #0a0a0a;
+  background: #000;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 24px 48px -24px rgba(0, 0, 0, 0.9);
@@ -665,19 +665,19 @@ html.intro .n-dot {
   width: calc(100% - 48px);
   height: calc(100% - 152px);
 }
-/* phone recordings sit upright, clear of the name chip and the buttons in the middle, like a phone */
+/* phone recordings sit upright in the middle, like a phone */
 .pm.phone {
   background: #000;
 }
 .pm.phone video,
 .pm.phone img {
   position: absolute;
-  top: 84px;
+  top: 56px;
   left: 50%;
   transform: translateX(-50%);
   width: auto;
   max-width: 100%;
-  height: calc(100% - 168px);
+  height: calc(100% - 112px);
   object-fit: contain;
   border-radius: 18px;
   border: 1px solid #2c2c2a;
@@ -688,7 +688,7 @@ html.intro .n-dot {
   justify-content: center;
   font-size: 14px;
   padding: 72px 40px;
-  background: linear-gradient(180deg, #1a1a19 0%, #0f0f0e 100%);
+  background: #000;
 }
 /* soft shade top and bottom so the name and buttons stay readable over any clip */
 .sw-card::after {
@@ -707,19 +707,12 @@ html.intro .n-dot {
 .sw-head {
   position: absolute;
   z-index: 2;
-  top: 18px;
-  left: 18px;
-  max-width: calc(100% - 36px);
+  top: 20px;
+  left: 22px;
+  right: 22px;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  /* a small glass chip, so the name reads over any clip */
-  padding: 10px 14px 11px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(10, 10, 9, 0.62);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
 }
 .sw-area {
   color: var(--accent);
