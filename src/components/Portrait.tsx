@@ -26,7 +26,9 @@ type Props = {
 // Five brightness levels of the photo, dark to light. On the dark theme the light parts
 // glow; on the light theme the dark parts are inked, so the face reads the same way.
 const LEVEL_COLORS = ["#57554f", "#8c8a84", "#b8b6af", "#e2e0d9", "#ffffff"];
-const LEVEL_COLORS_LIGHT = ["#0e0e0e", "#2a2926", "#4d4b47", "#77756f", "#a19f98"];
+const LEVEL_COLORS_LIGHT = ["#000000", "#2b2a27", "#55534e", "#807e78", "#a8a59f"];
+// On the light theme each cell is also shaded by the photo, so the face reads like a picture.
+const CELL_TONES_LIGHT = ["#2b2a27", "#5c5a55", "#8d8b85", "#b9b6af", "#dcd9d2"];
 const isLight = () => document.documentElement.getAttribute("data-theme") === "light";
 const GLYPHS = ["·", "x", "o", "X", "O", ".", "0", "1"];
 const BASE_CW = 4.8; // cell width at scale 1 (8px mono, 0.6em advance)
@@ -177,6 +179,13 @@ export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = fal
         sx.fillStyle = light ? SILHOUETTE_LIGHT : SILHOUETTE;
         for (let i = 0; i < P.n; i++) {
           if (P.on[i]) sx.fillRect(ox + P.col[i] * cw - 1, oy + P.row[i] * ch - 1, cw + 2, ch + 2);
+        }
+        if (light) {
+          for (let i = 0; i < P.n; i++) {
+            if (!P.on[i]) continue;
+            sx.fillStyle = CELL_TONES_LIGHT[P.level[i]];
+            sx.fillRect(ox + P.col[i] * cw, oy + P.row[i] * ch, cw + 0.5, ch + 0.5);
+          }
         }
       }
       silhouette = s;
