@@ -16,10 +16,10 @@ const PATHS: Record<VisualKey, ReactNode> = {
       <circle cx="16.5" cy="7.5" r="1" />
     </>
   ),
-  aces: (
+  bank: (
     <>
-      <rect x="3" y="4" width="18" height="16" rx="1.5" />
-      <path d="M3 8h18M7 12h10M7 15h6" />
+      <path d="M3 9l9-5 9 5" />
+      <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" />
     </>
   ),
   gst: (

@@ -100,7 +100,7 @@ function buildParticles(): Particles {
   return p;
 }
 
-// Gentle start and finish, so each character is seen travelling from the screen edge.
+// Gentle start (spent off screen) and a soft landing.
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = false, control }: Props) {
@@ -327,9 +327,10 @@ export default function Portrait({ mode, maxHeight, maxWidth, waitForIntro = fal
       const cy = oy + (PORTRAIT_ROWS * ch) / 2;
       const maxD = Math.hypot(pw, ph) / 2 || 1;
       for (let i = 0; i < P.n; i++) {
-        // Start right at one of the four edges of the screen.
+        // Start just outside one of the four edges of the screen, so characters fly in
+        // from beyond the page instead of gathering at its edges first.
         const side = Math.floor(Math.random() * 4);
-        const m = Math.random() * 30;
+        const m = 60 + Math.random() * 140;
         const along = Math.random();
         P.sx[i] = side === 0 ? -m : side === 1 ? pw + m : along * pw;
         P.sy[i] = side === 2 ? -m : side === 3 ? ph + m : along * ph;

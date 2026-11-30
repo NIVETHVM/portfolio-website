@@ -20,6 +20,7 @@ Needs Node.js 20 or newer.
   `video: { src: "/work/name.mp4", poster: "/work/name.jpg" }` to the project in
   `src/data/projects.ts`. Add `portrait: true` for phone recordings. Without a clip the box
   shows the drawn visual.
+- **Experience** (roles, dates, teaching): `src/data/experience.ts`
 - **Résumé:** replace `public/Niveth-VM-Resume.pdf` (keep the file name)
 - **Share image:** `public/og.png` (1200 × 630)
 - **Tool logos:** `public/icons/*.svg`, listed in `src/components/Tools.tsx`

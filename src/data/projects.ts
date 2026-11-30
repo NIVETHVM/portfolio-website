@@ -5,7 +5,7 @@ export type Area = "games" | "software" | "ai";
 export type VisualKey =
   | "ttt"
   | "plat"
-  | "aces"
+  | "bank"
   | "gst"
   | "inv"
   | "drip"
@@ -81,20 +81,20 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    key: "aces",
+    key: "bank",
     area: "software",
-    name: "ACES CUSAT placements",
-    short: "ACES",
-    desc: "The placement page for the CS department site, wireframed in Figma and built so students can read it on their phones.",
-    stat: "Live site · January 2026",
-    stack: ["React", "Tailwind CSS", "Figma"],
-    link: { label: "Visit site", href: "https://www.acescusat.tech/placements" },
-    tag: "Live · ACES CUSAT",
+    name: "Bank Statement Parser",
+    video: { src: "/work/bank.mp4", poster: "/work/bank.jpg", fit: "contain", bg: "#212121" },
+    short: "Bank parser",
+    desc: "A desktop app that turns bank statement PDFs into Excel. It detects the bank from the first page, reads every page with OCR and flags the rows that need a second look.",
+    stat: "PDF statements to Excel, with OCR",
+    stack: ["OCR", "PDF parsing", "Excel export", "Desktop GUI"],
+    tag: "Desktop app",
     facts: [
-      ["Role", "Design and frontend"],
-      ["When", "January 2026"],
-      ["Status", "Live"],
-      ["Built with", "React, Tailwind"],
+      ["Input", "Bank statement PDFs"],
+      ["Output", "Excel (.xlsx)"],
+      ["Bank", "Detected from page one"],
+      ["Checks", "Flags rows for review"],
     ],
   },
   {
@@ -168,8 +168,8 @@ export const PROJECTS: Project[] = [
   {
     key: "rag",
     area: "ai",
-    name: "Fusion RAG",
-    short: "Fusion RAG",
+    name: "Financial RAG",
+    short: "Financial RAG",
     desc: "Hybrid RAG for financial documents: fuses ChromaDB vector search with a Neo4j knowledge graph built using spaCy, then scores each answer for hallucination and re-prompts until it clears a threshold.",
     stat: "Scores its own answers and retries until they pass",
     stack: ["Python", "ChromaDB", "Neo4j", "spaCy", "OpenAI API", "Ollama"],

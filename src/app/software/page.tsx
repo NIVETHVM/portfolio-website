@@ -4,7 +4,7 @@ import { byArea } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Software Dev",
-  description: "Web frontends and desktop tools by Niveth VM, from the ACES CUSAT placements page to a GST reconciliation app.",
+  description: "Web frontends and desktop tools by Niveth VM, from a bank statement parser to a GST reconciliation app.",
 };
 
 const SPEC: [string, string][] = [
@@ -15,7 +15,7 @@ const SPEC: [string, string][] = [
 ];
 
 export default function Software() {
-  const [aces, gst] = byArea("software");
+  const [bank, gst] = byArea("software");
   return (
     <main id="main">
       <AreaTop>
@@ -39,7 +39,7 @@ export default function Software() {
           ))}
         </div>
       </AreaTop>
-      <ProjectBlock p={aces} slot="Screenshot slot" />
+      <ProjectBlock p={bank} slot="Screenshot slot" />
       <ProjectBlock p={gst} rev slot="Sample data" />
       <NextBand href="/ai/" label="AI & Automation" />
     </main>

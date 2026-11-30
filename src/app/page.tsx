@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import SelectedWork from "@/components/SelectedWork";
+import Experience from "@/components/Experience";
 import Tools from "@/components/Tools";
 import LeetCode from "@/components/LeetCode";
 import Contact from "@/components/Contact";
@@ -21,6 +22,7 @@ export default function Home() {
         </div>
       </section>
       <SelectedWork />
+      <Experience />
       <Tools />
       <LeetCode />
       <Contact />

@@ -4,7 +4,7 @@ import { byArea } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "AI & Automation",
-  description: "AI pipelines by Niveth VM: an invoice pipeline for a finance client, the DripCheck smart mirror, Echo and Fusion RAG.",
+  description: "AI pipelines by Niveth VM: an invoice pipeline for a finance client, the DripCheck smart mirror, Echo and Financial RAG.",
 };
 
 const STEPS = ["Messy input", "Read · OCR, audio, camera", "LLM", "Check", "Clean output"];

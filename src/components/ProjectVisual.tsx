@@ -27,34 +27,34 @@ export default function ProjectVisual({ k }: { k: VisualKey }) {
           <u style={{ left: "81%", bottom: "80%" }} />
         </div>
       );
-    case "aces":
+    case "bank":
       return (
         <div className="v-win" aria-hidden="true">
           <div className="v-bar">
             <i />
             <i />
             <i />
-            <em>acescusat.tech/placements</em>
+            <em>statement.pdf → .xlsx</em>
           </div>
           <div className="v-row h">
-            <span>Company</span>
-            <span>Role</span>
-            <span>Offers</span>
+            <span>Date</span>
+            <span>Narration</span>
+            <span>Amount</span>
           </div>
           <div className="v-row">
-            <span>[Company A]</span>
-            <span>SDE</span>
-            <span>[n]</span>
+            <span>02 Mar</span>
+            <span>UPI transfer</span>
+            <span>−1,250</span>
           </div>
           <div className="v-row">
-            <span>[Company B]</span>
-            <span>Analyst</span>
-            <span>[n]</span>
+            <span>05 Mar</span>
+            <span>Salary credit</span>
+            <span>+42,000</span>
           </div>
           <div className="v-row">
-            <span>[Company C]</span>
-            <span>Intern</span>
-            <span>[n]</span>
+            <span>09 Mar</span>
+            <span>Card payment</span>
+            <span className="bad">check</span>
           </div>
         </div>
       );
