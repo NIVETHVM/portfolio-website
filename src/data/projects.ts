@@ -21,6 +21,10 @@ export type Project = {
   stat: string;
   stack: string[];
   link?: { label: string; href: string };
+  // Clip shown in the Selected work box. Put the file in public/work/ and set
+  // src to "/work/<file>.mp4". poster is a still frame shown while it loads (and on
+  // phones). portrait: true for phone recordings.
+  video?: { src: string; poster?: string; portrait?: boolean };
   tag: string;
   facts: [string, string][];
 };

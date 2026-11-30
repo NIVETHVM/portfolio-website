@@ -17,7 +17,7 @@ export function AreaTop({ children }: { children: ReactNode }) {
 
 export function ProjectBlock({ p, rev, slot }: { p: Project; rev?: boolean; slot?: string }) {
   return (
-    <section className="proj" aria-labelledby={`p-${p.key}`}>
+    <section id={p.key} className="proj" aria-labelledby={`p-${p.key}`}>
       <div className={rev ? "wrap pj rev" : "wrap pj"}>
         <div className="pj-vis force-dark rv">
           <ProjectVisual k={p.key} />

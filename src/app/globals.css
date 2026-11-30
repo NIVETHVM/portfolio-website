@@ -614,17 +614,14 @@ html.intro .n-dot {
   align-items: center;
 }
 .sw-card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid #3a3936;
   border-radius: 20px;
-  background: linear-gradient(180deg, #1e1e1d 0%, #141413 100%);
+  background: #0a0a0a;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 24px 48px -24px rgba(0, 0, 0, 0.9);
-  padding: 32px;
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 32px;
-  align-items: stretch;
   /* one fixed size for every project, so nothing jumps when you switch */
   height: 480px;
   transition:
@@ -641,25 +638,126 @@ html.intro .n-dot {
     0 40px 70px -24px rgba(0, 0, 0, 0.95),
     0 0 36px rgba(255, 42, 31, 0.12);
 }
-.sw-vis {
-  height: auto;
-  border-radius: 14px;
-  background: #0a0a0a;
-  border: 1px solid #232321;
+/* the clip fills the whole box */
+.sw-fill,
+.sw-media {
+  position: absolute;
+  inset: 0;
+}
+.sw-media video,
+.sw-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* phone recordings sit upright in the middle, like a phone */
+.sw-media.phone {
+  background: radial-gradient(60% 70% at 50% 50%, #1c1c1b 0%, #0a0a0a 100%);
+}
+.sw-media.phone video,
+.sw-media.phone img {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: 100%;
+  height: calc(100% - 112px);
+  object-fit: contain;
+  border-radius: 18px;
+  border: 1px solid #2c2c2a;
+}
+.sw-media.drawn {
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 14px;
+  padding: 72px 40px;
+  background: linear-gradient(180deg, #1a1a19 0%, #0f0f0e 100%);
+}
+/* soft shade top and bottom so the name and buttons stay readable over any clip */
+.sw-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0) 22%,
+    rgba(0, 0, 0, 0) 74%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+.sw-head {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sw-area {
+  color: var(--accent);
   font-size: 10px;
-  overflow: hidden;
+}
+.sw-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ecebe6;
+}
+.sw-actions {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sw-btn {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ecebe6;
+  text-decoration: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 10, 9, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition:
+    background var(--t) var(--ease),
+    border-color var(--t) var(--ease),
+    transform var(--t) var(--ease);
+}
+.sw-btn:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+.sw-btn-go {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.sw-btn-go:hover {
+  background: #ff4136;
+  border-color: #ff4136;
 }
 .sw-left {
   min-width: 0;
 }
-.sw-text {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 0;
+.proj {
+  scroll-margin-top: 70px;
 }
 .swap-in {
   animation: swapIn 0.6s var(--ease);
@@ -674,43 +772,9 @@ html.intro .n-dot {
     transform: none;
   }
 }
-.sw-area {
-  color: var(--accent);
-  font-size: 11px;
-}
-.sw-name {
-  font-size: 44px;
-  line-height: 0.95;
-  /* always room for two lines, so the description starts at the same height */
-  min-height: 1.9em;
-  display: flex;
-  align-items: flex-end;
-}
-.sw-desc {
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--body);
-  display: -webkit-box;
-  -webkit-line-clamp: 6;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.sw-stat {
-  font-weight: 500;
-  font-size: 15px;
-  margin-top: 6px;
-}
-.sw-stack {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-}
-.sw-text .btn {
-  align-self: flex-start;
-  /* the link always sits at the bottom of the card */
-  margin-top: auto;
+.sw-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 .wheel-wrap {
   display: flex;
@@ -1695,12 +1759,12 @@ html[data-theme="light"] .pj-vis {
     transform: none;
   }
   .sw-card {
-    grid-template-columns: 1fr;
-    padding: 22px;
     height: auto;
+    aspect-ratio: 4 / 4.6;
   }
-  .sw-vis {
-    height: 240px;
+  .sw-media.drawn {
+    font-size: 10px;
+    padding: 84px 22px 78px;
   }
   .tools-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
