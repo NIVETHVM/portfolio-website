@@ -617,7 +617,8 @@ html.intro .n-dot {
   position: relative;
   overflow: hidden;
   border: 1px solid #3a3936;
-  border-radius: 20px;
+  --R: 28px;
+  border-radius: var(--R);
   background: #000;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -644,43 +645,37 @@ html.intro .n-dot {
   position: absolute;
   inset: 0;
 }
-.pm video,
-.pm img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-/* wide recordings show the whole frame, centred */
-.pm.contain video,
-.pm.contain img {
-  object-fit: contain;
-}
-/* in the Selected work box, leave room for the name above and the buttons below */
-.sw-card .pm.contain video,
-.sw-card .pm.contain img {
-  position: absolute;
-  top: 70px;
-  left: 24px;
-  width: calc(100% - 48px);
-  height: calc(100% - 152px);
-}
-/* phone recordings sit upright in the middle, like a phone */
-.pm.phone {
+/* Clips sit inside the box at their own shape, with rounded corners that share a
+   centre with the box's corners: inner radius = box radius - side gap. */
+.pm.fit {
   background: #000;
 }
-.pm.phone video,
-.pm.phone img {
+.pm-area {
   position: absolute;
-  top: 56px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: auto;
-  max-width: 100%;
-  height: calc(100% - 112px);
-  object-fit: contain;
-  border-radius: 18px;
-  border: 1px solid #2c2c2a;
+  inset: var(--pad-t, 12px) var(--pad-x, 12px) var(--pad-b, 12px);
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pm-area video,
+.pm-area img {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--r)));
+  height: auto;
+  aspect-ratio: var(--r);
+  object-fit: cover;
+  border-radius: calc(var(--R) - var(--pad-x, 12px));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+/* in the Selected work box, room for the name above and the buttons below */
+.sw-card .pm-area {
+  --pad-t: 70px;
+  --pad-b: 82px;
+}
+.sw-card .pm-area video,
+.sw-card .pm-area img {
+  transform: translateY(var(--lift, 0px));
 }
 .pm.drawn {
   display: flex;

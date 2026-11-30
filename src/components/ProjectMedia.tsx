@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Project } from "@/data/projects";
 import ProjectVisual from "./ProjectVisual";
 
@@ -39,30 +39,29 @@ export default function ProjectMedia({ p }: { p: Project }) {
   }, [canPlay, p.key]);
 
   const v = p.video;
-  const cls = ["pm", v?.portrait && "phone", v?.fit === "contain" && "contain"].filter(Boolean).join(" ");
-  const style = v?.bg ? { background: v.bg } : undefined;
-  if (v && canPlay) {
+  // The clip is sized to its own shape inside the box, so its rounded corners show.
+  const style = v ? ({ "--r": v.ratio, "--lift": `${v.lift ?? 0}px` } as CSSProperties) : undefined;
+  if (v && (canPlay || v.poster)) {
     return (
-      <div className={cls} style={style}>
-        <video
-          ref={ref}
-          src={v.src}
-          poster={v.poster}
-          muted
-          loop
-          playsInline
-          autoPlay
-          preload="auto"
-          aria-label={`${p.name} demo`}
-        />
-      </div>
-    );
-  }
-  if (v?.poster) {
-    return (
-      <div className={cls} style={style}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={v.poster} alt={`${p.name} screenshot`} />
+      <div className="pm fit" style={style}>
+        <div className="pm-area">
+          {canPlay ? (
+            <video
+              ref={ref}
+              src={v.src}
+              poster={v.poster}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="auto"
+              aria-label={`${p.name} demo`}
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={v.poster} alt={`${p.name} screenshot`} />
+          )}
+        </div>
       </div>
     );
   }

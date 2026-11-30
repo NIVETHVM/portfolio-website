@@ -23,9 +23,9 @@ export type Project = {
   link?: { label: string; href: string };
   // Clip shown in the Selected work box and on the area page. Put the file in
   // public/work/ and set src to "/work/<file>.mp4". poster is a still frame shown while
-  // it loads (and on phones). portrait: true for phone recordings. fit: "contain" shows
-  // the whole frame instead of filling the box, with bg as the colour around it.
-  video?: { src: string; poster?: string; portrait?: boolean; fit?: "contain"; bg?: string };
+  // it loads (and on phones). ratio is the clip's width / height, so the box can size
+  // it before it loads. lift nudges it up (negative px) or down in the Selected work box.
+  video?: { src: string; poster?: string; ratio: number; lift?: number };
   tag: string;
   facts: [string, string][];
 };
@@ -47,7 +47,7 @@ export const PROJECTS: Project[] = [
     key: "ttt",
     area: "games",
     name: "Reverse Tic-Tac-Toe",
-    video: { src: "/work/ttt.mp4", poster: "/work/ttt.jpg", portrait: true },
+    video: { src: "/work/ttt.mp4", poster: "/work/ttt.jpg", ratio: 600 / 802 },
     short: "Tic-Tac-Toe",
     desc: "Tic-tac-toe where three in a row loses. The AI opponent is Minimax turned inside out: it steers you into three instead of trying to win.",
     stat: "500+ Play Store downloads",
@@ -68,7 +68,7 @@ export const PROJECTS: Project[] = [
     key: "plat",
     area: "games",
     name: "2D Platformer",
-    video: { src: "/work/plat.mp4", poster: "/work/plat.jpg", fit: "contain", bg: "#000" },
+    video: { src: "/work/plat.mp4", poster: "/work/plat.jpg", ratio: 832 / 464 },
     short: "Platformer",
     desc: "Player physics, collisions and game state written by hand, with level pieces that snap together.",
     stat: "Personal project · April 2025",
@@ -84,7 +84,7 @@ export const PROJECTS: Project[] = [
     key: "bank",
     area: "software",
     name: "Bank Statement Parser",
-    video: { src: "/work/bank.mp4", poster: "/work/bank.jpg", fit: "contain", bg: "#000" },
+    video: { src: "/work/bank.mp4", poster: "/work/bank.jpg", ratio: 682 / 818 },
     short: "Bank parser",
     desc: "A desktop app that turns bank statement PDFs into Excel. It detects the bank from the first page, reads every page with OCR and flags the rows that need a second look.",
     stat: "PDF statements to Excel, with OCR",
@@ -101,7 +101,7 @@ export const PROJECTS: Project[] = [
     key: "gst",
     area: "software",
     name: "GST reconciliation",
-    video: { src: "/work/gst.mp4", poster: "/work/gst.jpg", fit: "contain", bg: "#000" },
+    video: { src: "/work/gst.mp4", poster: "/work/gst.jpg", ratio: 1000 / 788 },
     short: "GST app",
     desc: "A desktop app that matches invoices against GSTR-2B for a CA firm, handles small mismatches and ships as one .exe.",
     stat: "Freelance · January 2025",
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     key: "inv",
     area: "ai",
     name: "Invoice AI pipeline",
-    video: { src: "/work/invoice.mp4", poster: "/work/invoice.jpg", fit: "contain", bg: "#000" },
+    video: { src: "/work/invoice.mp4", poster: "/work/invoice.jpg", ratio: 1122 / 610 },
     short: "Invoices",
     desc: "Reads messy invoices with OCR, pulls the fields out with an LLM against a schema, checks them and posts clean rows to Google Sheets.",
     stat: "About 80% less manual entry",
@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
     key: "drip",
     area: "ai",
     name: "DripCheck",
-    video: { src: "/work/drip.mp4", poster: "/work/drip.jpg", fit: "contain", bg: "#000" },
+    video: { src: "/work/drip.mp4", poster: "/work/drip.jpg", ratio: 800 / 660, lift: -14 },
     short: "DripCheck",
     desc: "A smart mirror: say the word and it rates your outfit out of 10, with a style tip on the glass.",
     stat: "ESP32-CAM to a vision model, live",

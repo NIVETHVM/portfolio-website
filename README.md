@@ -16,10 +16,10 @@ Needs Node.js 20 or newer.
 ## Edit content
 
 - **Projects** (names, descriptions, stats, links): `src/data/projects.ts`
-- **Project clips** (the Selected work box): put the file in `public/work/` and add
-  `video: { src: "/work/name.mp4", poster: "/work/name.jpg" }` to the project in
-  `src/data/projects.ts`. Add `portrait: true` for phone recordings. Without a clip the box
-  shows the drawn visual.
+- **Project clips** (the Selected work box and area pages): put the file in `public/work/`
+  and add `video: { src: "/work/name.mp4", poster: "/work/name.jpg", ratio: 1280 / 720 }`
+  to the project in `src/data/projects.ts`, with the clip's own width / height as `ratio`.
+  Optional `lift: -10` nudges it up in the box. Without a clip the box shows the drawn visual.
 - **Experience** (roles, dates, teaching): `src/data/experience.ts`
 - **Résumé:** replace `public/Niveth-VM-Resume.pdf` (keep the file name)
 - **Share image:** `public/og.png` (1200 × 630)
